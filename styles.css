@@ -1,0 +1,176 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    /* I have replaced the black fallback with a beautiful gradient that matches the original design */
+    background-color: #ffffff;
+    background-image: 
+        radial-gradient(circle at 20% 20%, #e0ebff 0%, transparent 50%),
+        radial-gradient(circle at 80% 30%, #f0e6ff 0%, transparent 50%),
+        radial-gradient(circle at 50% 80%, #ffffff 0%, transparent 70%);
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden; /* No scrolling */
+}
+
+.window-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.window-header {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    gap: 8px;
+    z-index: 20;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.red { background: #FF5F56; }
+.yellow { background: #FFBD2E; }
+.green { background: #27C93F; }
+
+.main-content {
+    width: 100vw;
+    height: 100vh;
+    /* Tries to load background.png, if not found, it's transparent so the body gradient shows! */
+    background: url('background.png') center center no-repeat;
+    background-size: cover;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 12vh; /* Places text cleanly above the center */
+}
+
+/* Content */
+.content-wrapper {
+    position: relative;
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.tagline-container {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.laurel {
+    width: 20px;
+    height: 20px;
+    stroke: #60A5FA;
+}
+
+.tagline {
+    font-size: 15px;
+    font-weight: 500;
+    color: #4B5563;
+    letter-spacing: 0.5px;
+}
+
+.highlight {
+    color: #3B82F6;
+    font-weight: 700;
+}
+
+.logo-container {
+    position: relative;
+    margin-bottom: 40px;
+}
+
+.logo {
+    font-size: 85px;
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.05));
+}
+
+.logo-price {
+    color: #0F172A;
+}
+
+.logo-pilot {
+    background: linear-gradient(90deg, #3B82F6, #8B5CF6, #A855F7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.paper-plane {
+    position: absolute;
+    top: -20px;
+    left: 48%;
+    width: 32px;
+    height: 32px;
+    transform: rotate(15deg);
+    filter: drop-shadow(0 5px 15px rgba(59, 130, 246, 0.4));
+}
+
+.cta-button {
+    position: relative;
+    padding: 16px 40px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    background: transparent;
+    cursor: pointer;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(99, 102, 241, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cta-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 40px rgba(99, 102, 241, 0.3);
+}
+
+.cta-glow {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(96, 165, 250, 0.8), rgba(167, 139, 250, 0.8));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 1;
+}
+
+.cta-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.cta-icon {
+    width: 20px;
+    height: 20px;
+}

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PricePilot - Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body data-theme="light">
+    
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <h1 class="loading-logo">Price<span class="logo-gradient">Pilot</span> AI</h1>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <p class="loading-text" id="loading-text" data-i18n="loading_deals">Fetching deals...</p>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div class="dashboard-container">
+        
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="paper-plane-icon">
+                    <svg viewBox="0 0 24 24" fill="#3B82F6" stroke="none"><path d="M2 12l20-10-8 20-4-9-8-1z"/></svg>
+                </div>
+                <h2>Price<span>Pilot</span></h2>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                    <span data-i18n="nav_dashboard">Dashboard</span>
+                </a>
+                <a href="search.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <span data-i18n="nav_product_search">Product Search</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    <span data-i18n="nav_nearby_stores">Nearby Stores</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+                    <span data-i18n="nav_best_deals">Best Deals</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                    <span data-i18n="nav_price_drop">Price Drop Alerts</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <span data-i18n="nav_wishlist">Wishlist</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    <span data-i18n="nav_coupons">Coupon & Bank Offers</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    <span data-i18n="nav_ai_assistant">AI Shopping Assistant</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    <span data-i18n="nav_all_shopping">All Shopping</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                    <span data-i18n="nav_notifications">Notifications</span>
+                    <span class="badge">3</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    <span data-i18n="nav_settings">Settings</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content-dashboard">
+            
+            <!-- Top Header -->
+            <header class="dashboard-header">
+                <div class="search-bar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2" class="search-icon" id="search-icon-btn" style="cursor: pointer;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" id="search-input" placeholder="Search for products, brands and more..." data-i18n-placeholder="search_placeholder">
+                    <div class="search-actions">
+                        <button class="icon-btn" id="voice-search-btn" title="Voice Search">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+                        </button>
+                        <button class="icon-btn" id="barcode-scan-btn" title="Scan Barcode">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <button class="pill-btn theme-toggle" id="theme-toggle">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                        <span data-i18n="theme">Theme</span>
+                    </button>
+                    
+                    <div class="language-dropdown-wrapper">
+                        <button class="pill-btn language-btn" id="language-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                            <div class="lang-info">
+                                <span class="lang-title" data-i18n="language">Language</span>
+                                <span class="lang-selected">English</span>
+                            </div>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="chevron"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="language-dropdown-menu" id="language-dropdown">
+                            <ul>
+                                <li data-lang="en">English</li>
+                                <li data-lang="hi">हिन्दी (Hindi)</li>
+                                <li data-lang="mr">मराठी (Marathi)</li>
+                                <li data-lang="gu">ગુજરાતી (Gujarati)</li>
+                                <li data-lang="ta">தமிழ் (Tamil)</li>
+                                <li data-lang="te">తెలుగు (Telugu)</li>
+                                <li data-lang="kn">ಕನ್ನಡ (Kannada)</li>
+                                <li data-lang="ml">മലയാളം (Malayalam)</li>
+                                <li data-lang="bn">বাংলা (Bengali)</li>
+                                <li data-lang="pa">ਪੰਜਾਬੀ (Punjabi)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Single Profile Pill (Top Right) -->
+                    <div class="pill-btn user-pill">
+                        <div class="avatar-small">A</div>
+                        <div class="user-info">
+                            <span class="user-name" data-i18n="user_name">Aachal Sharma</span>
+                            <span class="user-plan" data-i18n="user_plan">Premium Plan</span>
+                        </div>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="chevron"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-grid">
+                
+                <div class="welcome-section">
+                    <h1 data-i18n="welcome_title">Good Morning, Aachal! 👋</h1>
+                    <p data-i18n="welcome_desc">Let's find the best deals and save more today.</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-icon bg-blue">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-label" data-i18n="stat_compared">Products Compared</span>
+                            <span class="stat-value">26</span>
+                            <span class="stat-sub" data-i18n="stat_today">Today</span>
+                            <span class="stat-trend up" data-i18n="stat_trend_1">↑ 18% vs yesterday</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon bg-green">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2" ry="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-label" data-i18n="stat_savings">Total Savings</span>
+                            <span class="stat-value">₹4,580</span>
+                            <span class="stat-sub" data-i18n="stat_month">This Month</span>
+                            <span class="stat-trend up" data-i18n="stat_trend_2">↑ 22% vs last month</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon bg-purple">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-label" data-i18n="stat_best_deal">Best Deal Today</span>
+                            <span class="stat-value">₹12,499</span>
+                            <span class="stat-sub" data-i18n="stat_on_iphone">on iPhone 15</span>
+                            <a href="#" class="stat-link" data-i18n="stat_view_details">View Details →</a>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon bg-orange">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-label" data-i18n="stat_market_trend">Market Trend</span>
+                            <span class="stat-value text-green" data-i18n="stat_prices_down">Prices are down</span>
+                            <span class="stat-sub" data-i18n="stat_in_electronics">in Electronics</span>
+                            <span class="stat-trend down" data-i18n="stat_trend_3">↓ 6% in last 7 days</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Middle Row -->
+                <div class="middle-row">
+                    <div class="upcoming-sales card-panel">
+                        <div class="panel-header">
+                            <h3 data-i18n="sales_title">Upcoming Sales</h3>
+                            <a href="#" class="view-all" data-i18n="view_all">View All</a>
+                        </div>
+                        <div class="sales-list">
+                            <div class="sale-item">
+                                <div class="sale-logo amazon" style="display: flex; align-items: center; justify-content: center; background: #000; padding: 4px;">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M3 14c4 3 11 3 15 0" stroke="#FF9900" stroke-width="2.5" stroke-linecap="round"/>
+                                        <path d="M15 12l2.5 2-2.5 1" fill="#FF9900"/>
+                                    </svg>
+                                </div>
+                                <div class="sale-info">
+                                    <h4 data-i18n="sale_amazon">Amazon Prime Day</h4>
+                                    <span data-i18n="sale_amazon_date">15th - 16th July</span>
+                                </div>
+                                <div class="sale-status">
+                                    <span data-i18n="starts_in">Starts in</span>
+                                    <span class="badge-blue" data-i18n="days_3">3 Days</span>
+                                </div>
+                            </div>
+                            <div class="sale-item">
+                                <div class="sale-logo flipkart" style="display: flex; align-items: center; justify-content: center; background: #2874F0; padding: 4px;">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M17 8h-2V6c0-1.66-1.34-3-3-3S9 4.34 9 6v2H7c-1.1 0-2 .9-2 2v9c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z" fill="#FFE500"/>
+                                        <path d="M12 3c1.66 0 3 1.34 3 3H9c0-1.66 1.34-3 3-3z" fill="#2874F0"/>
+                                        <text x="9" y="16" fill="#2874F0" font-family="sans-serif" font-weight="900" font-style="italic" font-size="9">f</text>
+                                    </svg>
+                                </div>
+                                <div class="sale-info">
+                                    <h4 data-i18n="sale_flipkart">Flipkart Big Saving Days</h4>
+                                    <span data-i18n="sale_flipkart_date">19th - 23rd July</span>
+                                </div>
+                                <div class="sale-status">
+                                    <span data-i18n="starts_in">Starts in</span>
+                                    <span class="badge-blue" data-i18n="days_7">7 Days</span>
+                                </div>
+                            </div>
+                            <div class="sale-item">
+                                <div class="sale-logo myntra">M</div>
+                                <div class="sale-info">
+                                    <h4 data-i18n="sale_myntra">Independence Day Sale</h4>
+                                    <span data-i18n="sale_myntra_date">15th August</span>
+                                </div>
+                                <div class="sale-status">
+                                    <span data-i18n="starts_in">Starts in</span>
+                                    <span class="badge-blue" data-i18n="days_15">15 Days</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="market-insights card-panel">
+                        <div class="panel-header">
+                            <h3 data-i18n="insights_title">Market Insights</h3>
+                            <a href="#" class="view-all" data-i18n="view_all">View All</a>
+                        </div>
+                        <div class="insights-list">
+                            <div class="insight-item">
+                                <div class="insight-icon bg-green-light">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                                </div>
+                                <div class="insight-info">
+                                    <h4 data-i18n="insight_1_title">Electronics prices dropped</h4>
+                                    <span data-i18n="insight_1_desc">6% decrease in the last 7 days</span>
+                                </div>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2" class="chevron-right"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                            </div>
+                            <div class="insight-item">
+                                <div class="insight-icon bg-orange-light">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><circle cx="12" cy="12" r="7"></circle><polyline points="12 9 12 12 13.5 13.5"></polyline><path d="M16.51 17.35l-.35 3.83a2 2 0 0 1-2 1.82H9.83a2 2 0 0 1-2-1.82l-.35-3.83m.01-10.7l.35-3.83A2 2 0 0 1 9.83 1h4.35a2 2 0 0 1 2 1.82l.35 3.83"></path></svg>
+                                </div>
+                                <div class="insight-info">
+                                    <h4 data-i18n="insight_2_title">Smartwatch prices are trending down</h4>
+                                    <span data-i18n="insight_2_desc">Best time to buy this week</span>
+                                </div>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2" class="chevron-right"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                            </div>
+                            <div class="insight-item">
+                                <div class="insight-icon bg-purple-light">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg>
+                                </div>
+                                <div class="insight-info">
+                                    <h4 data-i18n="insight_3_title">Headphones have biggest discounts</h4>
+                                    <span data-i18n="insight_3_desc">Average discount of 28% today</span>
+                                </div>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2" class="chevron-right"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Row -->
+                <div class="bottom-row">
+                    <div class="recently-viewed card-panel">
+                        <div class="panel-header">
+                            <h3 data-i18n="recent_title">Recently Viewed & Live Comparisons</h3>
+                            <a href="#" class="view-all" data-i18n="view_all">View All</a>
+                        </div>
+                        <div class="products-carousel" id="live-products-carousel">
+                            <div class="loading-products" data-i18n="loading_products">Fetching real products...</div>
+                            <!-- Products will be injected here via JS -->
+                        </div>
+                    </div>
+
+                    <div class="shopping-tip card-panel bg-gradient">
+                        <div class="tip-content">
+                            <div class="tip-header">
+                                <svg viewBox="0 0 24 24" fill="#3B82F6" stroke="none" class="bulb-icon"><path d="M9 21h6v-1H9v1zm3-19a6.5 6.5 0 0 0-4.04 11.6l.87.69v2.21h6.34v-2.21l.87-.69A6.5 6.5 0 0 0 12 2z"/></svg>
+                                <span data-i18n="tip_title">Shopping Tip of the Day</span>
+                            </div>
+                            <h3 data-i18n="tip_heading">Wait before buying the iPhone 15.</h3>
+                            <p data-i18n="tip_desc">Prices usually drop during weekend sales by up to 8%.</p>
+                        </div>
+                        <div class="tip-graphic">
+                            <div class="css-bag">
+                                <div class="bag-handle"></div>
+                                <div class="bag-body">
+                                    <div class="bag-percent">%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Voice Search Listening Overlay -->
+    <div id="voice-search-overlay" class="voice-overlay hidden">
+        <div class="voice-card">
+            <button class="voice-close-btn" id="voice-close-btn">&times;</button>
+            <div class="voice-mic-container">
+                <div class="voice-mic-glow"></div>
+                <div class="voice-mic-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+                </div>
+                <div class="voice-waves">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+            </div>
+            <h3 id="voice-status-text" data-i18n="voice_listening">Listening...</h3>
+            <p id="voice-transcript" class="voice-transcript">Speak now...</p>
+            <span id="voice-lang-indicator" class="voice-lang-indicator">English</span>
+        </div>
+    </div>
+
+    <!-- QR & Barcode Scanner Modal -->
+    <div id="scanner-modal" class="scanner-modal hidden">
+        <div class="scanner-card">
+            <div class="scanner-header">
+                <h3 data-i18n="scanner_title">Scan QR / Barcode</h3>
+                <button class="scanner-close-btn" id="scanner-close-btn">&times;</button>
+            </div>
+            <div class="scanner-tabs">
+                <button class="scanner-tab active" id="tab-camera" data-i18n="tab_camera">Camera</button>
+                <button class="scanner-tab" id="tab-gallery" data-i18n="tab_gallery">Upload Image</button>
+            </div>
+            
+            <div class="scanner-content">
+                <!-- Camera view -->
+                <div id="scanner-camera-section" class="scanner-section active">
+                    <div id="scanner-viewfinder"></div>
+                    <div class="scanner-laser"></div>
+                    <p class="scanner-tip" data-i18n="scanner_tip">Center the barcode/QR code inside the scanner frame</p>
+                </div>
+                
+                <!-- Gallery upload view -->
+                <div id="scanner-gallery-section" class="scanner-section">
+                    <div class="upload-zone" id="upload-zone">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="upload-icon"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                        <p data-i18n="drag_drop_text">Drag & drop an image or click to browse</p>
+                        <input type="file" id="scanner-file-input" accept="image/*" style="display: none;">
+                        <button class="pill-btn select-file-btn" id="select-file-btn" data-i18n="select_image">Select Image</button>
+                    </div>
+                    <div id="gallery-scan-result" class="scan-result-text"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scanner library from CDN -->
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

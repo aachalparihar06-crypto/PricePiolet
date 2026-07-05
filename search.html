@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PricePilot - Product Search</title>
+    <meta name="description" content="Search and compare real product prices across Amazon, Flipkart and more on PricePilot.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="search.css">
+</head>
+<body data-theme="light">
+
+    <!-- Main Container -->
+    <div class="dashboard-container">
+
+        <!-- Sidebar (identical to dashboard) -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="paper-plane-icon">
+                    <svg viewBox="0 0 24 24" fill="#3B82F6" stroke="none"><path d="M2 12l20-10-8 20-4-9-8-1z"/></svg>
+                </div>
+                <h2>Price<span>Pilot</span></h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item" id="nav-dashboard">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="search.html" class="nav-item active" id="nav-search">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <span>Product Search</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    <span>Nearby Stores</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+                    <span>Best Deals</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                    <span>Price Drop Alerts</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <span>Wishlist</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    <span>Coupon &amp; Bank Offers</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    <span>AI Shopping Assistant</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    <span>All Shopping</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                    <span>Notifications</span>
+                    <span class="badge">3</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    <span>Settings</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content-dashboard search-main">
+
+            <!-- Header Bar -->
+            <header class="dashboard-header">
+                <div class="search-bar" id="search-bar-wrapper">
+                    <!-- Back arrow (shown in results mode) -->
+                    <button class="back-btn hidden" id="search-back-btn" title="Back to categories">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                    </button>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2" class="search-icon" id="search-icon-btn" style="cursor:pointer;">
+                        <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="search-input" placeholder="Search for products, brands and more..." autocomplete="off">
+                    <div class="search-actions">
+                        <button class="icon-btn" id="voice-search-btn" title="Voice Search">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+                        </button>
+                        <button class="icon-btn" id="barcode-scan-btn" title="Scan Barcode">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <button class="pill-btn theme-toggle" id="theme-toggle">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                        <span>Theme</span>
+                    </button>
+                    <div class="language-dropdown-wrapper">
+                        <button class="pill-btn language-btn" id="language-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                            <div class="lang-info">
+                                <span class="lang-title">Language</span>
+                                <span class="lang-selected" id="lang-selected-text">English</span>
+                            </div>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="chevron"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="language-dropdown-menu" id="language-dropdown">
+                            <ul>
+                                <li data-lang="en">English</li>
+                                <li data-lang="hi">हिन्दी (Hindi)</li>
+                                <li data-lang="mr">मराठी (Marathi)</li>
+                                <li data-lang="gu">ગુજરાતી (Gujarati)</li>
+                                <li data-lang="ta">தமிழ் (Tamil)</li>
+                                <li data-lang="te">తెలుగు (Telugu)</li>
+                                <li data-lang="kn">ಕನ್ನಡ (Kannada)</li>
+                                <li data-lang="ml">മലയാളം (Malayalam)</li>
+                                <li data-lang="bn">বাংলা (Bengali)</li>
+                                <li data-lang="pa">ਪੰਜਾਬੀ (Punjabi)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="pill-btn user-pill">
+                        <div class="avatar-small" id="header-avatar">A</div>
+                        <div class="user-info">
+                            <span class="user-name" id="header-user-name">Aachal Sharma</span>
+                            <span class="user-plan">Premium Plan</span>
+                        </div>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="chevron"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                </div>
+            </header>
+
+            <!-- ===== CATEGORY BROWSE VIEW ===== -->
+            <div id="category-view" class="search-view active">
+                <div class="search-page-title">
+                    <h1>Product Search</h1>
+                    <p>Select a category to explore products and compare the best prices.</p>
+                </div>
+
+                <section class="browse-section">
+                    <h2 class="browse-heading">Browse by Category</h2>
+                    <div class="category-grid">
+                        <button class="category-card" data-query="mobile phone smartphone" data-category="Mobiles">
+                            <div class="cat-icon-wrap" style="background: linear-gradient(135deg,#EEF2FF,#E0E7FF);">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                            </div>
+                            <span class="cat-name">Mobiles</span>
+                            <span class="cat-count">24,856 items</span>
+                        </button>
+                        <button class="category-card" data-query="laptop notebook computer" data-category="Laptops">
+                            <div class="cat-icon-wrap" style="background: linear-gradient(135deg,#EFF6FF,#DBEAFE);">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M2 20h20"></path></svg>
+                            </div>
+                            <span class="cat-name">Laptops</span>
+                            <span class="cat-count">18,753 items</span>
+                        </button>
+                        <button class="category-card" data-query="electronics gadgets" data-category="Electronics">
+                            <div class="cat-icon-wrap" style="background: linear-gradient(135deg,#F0FDFA,#CCFBF1);">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="1.8"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg>
+                            </div>
+                            <span class="cat-name">Electronics</span>
+                            <span class="cat-count">42,193 items</span>
+                        </button>
+                        <button class="category-card" data-query="tv television" data-category="TVs & Appliances">
+                            <div class="cat-icon-wrap" style="background: linear-gradient(135deg,#FFFBEB,#FEF3C7);">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+                            </div>
+                            <span class="cat-name">TVs &amp; Appliances</span>
+                            <span class="cat-count">15,962 items</span>
+                        </button>
+                        <button class="category-card" data-query="camera dslr mirrorless" data-category="Cameras">
+                            <div class="cat-icon-wrap" style="background: linear-gradient(135deg,#FFF1F2,#FFE4E6);">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#F43F5E" stroke-width="1.8"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                            </div>
+                            <span class="cat-name">Cameras</span>
+                            <span class="cat-count">8,245 items</span>
+                        </button>
+                        <button class="category-card" data-query="smartwatch wearable fitness band" data-category="Wearables">
+                            <div class="cat-icon-wrap" style="background: linear-gradient(135deg,#F0FDF4,#DCFCE7);">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                            </div>
+                            <span class="cat-name">Wearables</span>
+                            <span class="cat-count">12,734 items</span>
+                        </button>
+                        <button class="category-card" data-query="headphones earphones earbuds" data-category="Headphones">
+                            <div class="cat-icon-wrap" style="background: linear-gradient(135deg,#F5F3FF,#EDE9FE);">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="1.8"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg>
+                            </div>
+                            <span class="cat-name">Headphones</span>
+                            <span class="cat-count">9,142 items</span>
+                        </button>
+                        <button class="category-card" data-query="bluetooth speaker audio" data-category="Speakers">
+                            <div class="cat-icon-wrap" style="background: linear-gradient(135deg,#FFF7ED,#FFEDD5);">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="1.8"><rect x="4" y="2" width="16" height="20" rx="2"></rect><circle cx="12" cy="14" r="4"></circle><circle cx="12" cy="14" r="1"></circle></svg>
+                            </div>
+                            <span class="cat-name">Speakers</span>
+                            <span class="cat-count">4,582 items</span>
+                        </button>
+                        <button class="category-card" data-query="gaming console controller" data-category="Gaming">
+                            <div class="cat-icon-wrap" style="background: linear-gradient(135deg,#F0FDFA,#CCFBF1);">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="1.8"><line x1="6" y1="12" x2="10" y2="12"></line><line x1="8" y1="10" x2="8" y2="14"></line><circle cx="15" cy="11" r="1"></circle><circle cx="17" cy="13" r="1"></circle><path d="M6 11a4 4 0 0 0-4 4c0 2.21 1.79 4 4 4s4-1.79 4-4V8a4 4 0 0 1 8 0v7a4 4 0 0 0 4 4c2.21 0 4-1.79 4-4a4 4 0 0 0-4-4"></path></svg>
+                            </div>
+                            <span class="cat-name">Gaming</span>
+                            <span class="cat-count">6,913 items</span>
+                        </button>
+                        <button class="category-card" data-query="home kitchen appliances" data-category="Home & Kitchen">
+                            <div class="cat-icon-wrap" style="background: linear-gradient(135deg,#FFFBEB,#FEF9C3);">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#EAB308" stroke-width="1.8"><path d="M3 2h18v5H3zM3 7h18l-1 14H4L3 7zM8 11v5M12 11v5M16 11v5"></path></svg>
+                            </div>
+                            <span class="cat-name">Home &amp; Kitchen</span>
+                            <span class="cat-count">21,875 items</span>
+                        </button>
+                        <button class="category-card" data-query="beauty skincare cosmetics" data-category="Beauty">
+                            <div class="cat-icon-wrap" style="background: linear-gradient(135deg,#FFF1F2,#FECDD3);">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#FB7185" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </div>
+                            <span class="cat-name">Beauty</span>
+                            <span class="cat-count">11,234 items</span>
+                        </button>
+                        <button class="category-card" data-query="shoes footwear sneakers" data-category="Footwear">
+                            <div class="cat-icon-wrap" style="background: linear-gradient(135deg,#F0FDF4,#BBF7D0);">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.8"><path d="M2 19l6.5-6.5 6 6 7-11"></path></svg>
+                            </div>
+                            <span class="cat-name">Footwear</span>
+                            <span class="cat-count">23,451 items</span>
+                        </button>
+                        <button class="category-card" data-query="fashion clothing shirt" data-category="Fashion">
+                            <div class="cat-icon-wrap" style="background: linear-gradient(135deg,#EEF2FF,#E0E7FF);">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="1.8"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.57a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.57a2 2 0 0 0-1.34-2.23z"></path></svg>
+                            </div>
+                            <span class="cat-name">Fashion</span>
+                            <span class="cat-count">36,782 items</span>
+                        </button>
+                        <button class="category-card" data-query="bag luggage backpack" data-category="Bags & Luggage">
+                            <div class="cat-icon-wrap" style="background: linear-gradient(135deg,#FFFBEB,#FEF3C7);">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                            </div>
+                            <span class="cat-name">Bags &amp; Luggage</span>
+                            <span class="cat-count">7,654 items</span>
+                        </button>
+                        <button class="category-card" data-query="books novels study" data-category="Books">
+                            <div class="cat-icon-wrap" style="background: linear-gradient(135deg,#F0FDF4,#DCFCE7);">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                            </div>
+                            <span class="cat-name">Books</span>
+                            <span class="cat-count">9,876 items</span>
+                        </button>
+                        <button class="category-card" data-query="toys baby kids" data-category="Toys & Baby">
+                            <div class="cat-icon-wrap" style="background: linear-gradient(135deg,#FFF1F2,#FFE4E6);">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#F43F5E" stroke-width="1.8"><circle cx="12" cy="8" r="4"></circle><path d="M6 20v-2a6 6 0 0 1 12 0v2"></path></svg>
+                            </div>
+                            <span class="cat-name">Toys &amp; Baby</span>
+                            <span class="cat-count">8,521 items</span>
+                        </button>
+                        <button class="category-card" data-query="sports fitness gym" data-category="Sports">
+                            <div class="cat-icon-wrap" style="background: linear-gradient(135deg,#EFF6FF,#DBEAFE);">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle><line x1="4.93" y1="4.93" x2="9.17" y2="9.17"></line><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"></line><line x1="14.83" y1="9.17" x2="19.07" y2="4.93"></line><line x1="14.83" y1="9.17" x2="18.36" y2="5.64"></line><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"></line></svg>
+                            </div>
+                            <span class="cat-name">Sports</span>
+                            <span class="cat-count">6,234 items</span>
+                        </button>
+                        <button class="category-card" data-query="car automotive accessories" data-category="Automotive">
+                            <div class="cat-icon-wrap" style="background: linear-gradient(135deg,#F5F3FF,#EDE9FE);">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="1.8"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                            </div>
+                            <span class="cat-name">Automotive</span>
+                            <span class="cat-count">5,743 items</span>
+                        </button>
+                    </div>
+                </section>
+
+                <div class="empty-search-hint">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="hint-bag-icon"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    <p>Can't find what you're looking for?</p>
+                    <span>Try searching for a specific product or brand in the search bar above.</span>
+                </div>
+            </div>
+
+            <!-- ===== SEARCH RESULTS VIEW ===== -->
+            <div id="results-view" class="search-view">
+                <div class="results-header">
+                    <h1 id="results-title">Results for "iphone 15"</h1>
+                    <p id="results-count" class="results-count">Loading results...</p>
+                </div>
+
+                <!-- Filter Bar and Dropdown Container -->
+                <div class="filter-dropdown-container">
+                    <div class="filter-bar glass-bar">
+                        <button class="filter-chip" onclick="clearAllFilters()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="8" y1="12" x2="16" y2="12"></line><line x1="12" y1="18" x2="12" y2="18"></line></svg>
+                            Clear All
+                        </button>
+                        <div class="filter-pills">
+                            <button class="filter-pill" id="filter-brand">Brand <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                            <button class="filter-pill" id="filter-price">Price <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                            <button class="filter-pill" id="filter-rating">Rating <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                            <button class="filter-pill" id="filter-discount">Discount <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                            <button class="filter-pill" id="filter-delivery">Delivery <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                            <button class="filter-pill" id="filter-platform">Platform <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                            <button class="filter-pill" id="filter-category">Category <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                        </div>
+                        <div class="sort-chip" id="sort-chip-trigger" data-sort="relevance">
+                            Sort by: Relevance
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                    </div>
+                    <!-- Dropdown Panel -->
+                    <div class="filter-dropdown-panel" id="filter-dropdown-panel">
+                        <div id="filter-panel-content">
+                            <!-- Injected dynamically by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results List -->
+                <div id="results-list" class="results-list">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ===================== COMPARE PRICES MODAL ===================== -->
+    <div id="compare-modal" class="modal-overlay hidden">
+        <div class="modal-card compare-card">
+            <div class="modal-header">
+                <h3 id="compare-modal-title">Price Comparison</h3>
+                <button class="modal-close-btn" id="compare-close-btn">&times;</button>
+            </div>
+            <p id="compare-modal-subtitle" class="modal-subtitle">Side-by-side price comparison across platforms</p>
+            <div id="compare-table-container" class="compare-table-container">
+                <!-- injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== OTHER APPS MODAL ===================== -->
+    <div id="other-apps-modal" class="modal-overlay hidden">
+        <div class="modal-card other-apps-card">
+            <div class="modal-header">
+                <h3>More Shopping Apps</h3>
+                <button class="modal-close-btn" id="other-apps-close-btn">&times;</button>
+            </div>
+            <p class="modal-subtitle">Compare prices from additional connected platforms</p>
+            <div id="other-apps-list" class="other-apps-list">
+                <!-- injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== VOICE OVERLAY ===================== -->
+    <div id="voice-search-overlay" class="voice-overlay hidden">
+        <div class="voice-card">
+            <button class="voice-close-btn" id="voice-close-btn">&times;</button>
+            <div class="voice-mic-container">
+                <div class="voice-mic-glow"></div>
+                <div class="voice-mic-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+                </div>
+                <div class="voice-waves"><span></span><span></span><span></span><span></span><span></span></div>
+            </div>
+            <h3 id="voice-status-text">Listening...</h3>
+            <p id="voice-transcript" class="voice-transcript">Speak now...</p>
+            <span id="voice-lang-indicator" class="voice-lang-indicator">English (US)</span>
+        </div>
+    </div>
+
+    <!-- ===================== SCANNER MODAL ===================== -->
+    <div id="scanner-modal" class="scanner-modal hidden">
+        <div class="scanner-card">
+            <div class="scanner-header">
+                <h3>Scan QR / Barcode</h3>
+                <button class="scanner-close-btn" id="scanner-close-btn">&times;</button>
+            </div>
+            <div class="scanner-tabs">
+                <button class="scanner-tab active" id="tab-camera">Camera</button>
+                <button class="scanner-tab" id="tab-gallery">Upload Image</button>
+            </div>
+            <div class="scanner-content">
+                <div id="scanner-camera-section" class="scanner-section active">
+                    <div id="scanner-viewfinder"></div>
+                    <div class="scanner-laser"></div>
+                    <p class="scanner-tip">Center the barcode/QR code inside the scanner frame</p>
+                </div>
+                <div id="scanner-gallery-section" class="scanner-section">
+                    <div class="upload-zone" id="upload-zone">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="upload-icon"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                        <p>Drag &amp; drop an image or click to browse</p>
+                        <input type="file" id="scanner-file-input" accept="image/*" style="display:none;">
+                        <button class="pill-btn select-file-btn" id="select-file-btn">Select Image</button>
+                    </div>
+                    <div id="gallery-scan-result" class="scan-result-text"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <script src="search.js"></script>
+</body>
+</html>
